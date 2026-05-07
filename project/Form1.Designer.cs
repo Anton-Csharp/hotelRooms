@@ -112,6 +112,7 @@
             this.btnRegister.TabIndex = 1;
             this.btnRegister.Text = "Зарегистрироваться";
             this.btnRegister.UseVisualStyleBackColor = false;
+            this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
             // 
             // btnLogin
             // 
@@ -127,6 +128,7 @@
             this.btnLogin.TabIndex = 0;
             this.btnLogin.Text = "Войти";
             this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // panelFields
             // 
@@ -141,7 +143,7 @@
             this.panelFields.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFields.Location = new System.Drawing.Point(26, 17);
             this.panelFields.Name = "panelFields";
-            this.panelFields.Size = new System.Drawing.Size(291, 269);
+            this.panelFields.Size = new System.Drawing.Size(291, 286);
             this.panelFields.TabIndex = 0;
             // 
             // txtPhone
@@ -150,7 +152,7 @@
             this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPhone.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.txtPhone.Location = new System.Drawing.Point(3, 230);
+            this.txtPhone.Location = new System.Drawing.Point(3, 222);
             this.txtPhone.MaxLength = 12;
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(287, 27);
@@ -162,7 +164,7 @@
             this.lblPhone.AutoSize = true;
             this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblPhone.Location = new System.Drawing.Point(3, 212);
+            this.lblPhone.Location = new System.Drawing.Point(7, 202);
             this.lblPhone.Name = "lblPhone";
             this.lblPhone.Size = new System.Drawing.Size(110, 17);
             this.lblPhone.TabIndex = 6;
@@ -174,7 +176,7 @@
             this.txtName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtName.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.txtName.Location = new System.Drawing.Point(3, 172);
+            this.txtName.Location = new System.Drawing.Point(3, 164);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(287, 27);
             this.txtName.TabIndex = 5;
@@ -184,7 +186,7 @@
             this.lblName.AutoSize = true;
             this.lblName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblName.Location = new System.Drawing.Point(3, 154);
+            this.lblName.Location = new System.Drawing.Point(7, 144);
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(34, 17);
             this.lblName.TabIndex = 4;
@@ -196,7 +198,7 @@
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.txtPassword.Location = new System.Drawing.Point(3, 115);
+            this.txtPassword.Location = new System.Drawing.Point(3, 107);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(287, 27);
             this.txtPassword.TabIndex = 3;
@@ -207,7 +209,7 @@
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblPassword.Location = new System.Drawing.Point(3, 98);
+            this.lblPassword.Location = new System.Drawing.Point(7, 87);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(54, 17);
             this.lblPassword.TabIndex = 2;
@@ -219,7 +221,7 @@
             this.txtLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtLogin.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
-            this.txtLogin.Location = new System.Drawing.Point(3, 59);
+            this.txtLogin.Location = new System.Drawing.Point(3, 51);
             this.txtLogin.Name = "txtLogin";
             this.txtLogin.Size = new System.Drawing.Size(287, 27);
             this.txtLogin.TabIndex = 1;
@@ -229,7 +231,7 @@
             this.lblLogin.AutoSize = true;
             this.lblLogin.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblLogin.Location = new System.Drawing.Point(3, 42);
+            this.lblLogin.Location = new System.Drawing.Point(7, 31);
             this.lblLogin.Name = "lblLogin";
             this.lblLogin.Size = new System.Drawing.Size(44, 17);
             this.lblLogin.TabIndex = 0;
@@ -254,12 +256,13 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(309, 9);
+            this.btnClose.Location = new System.Drawing.Point(305, 12);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(26, 26);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "✕";
             this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // labelTitle
             // 
