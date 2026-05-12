@@ -1,10 +1,12 @@
-﻿using System;
+﻿using Google.Protobuf.WellKnownTypes;
+using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MySql.Data.MySqlClient;
+using System.Xml.Linq;
 
 namespace project
 {
@@ -67,6 +69,17 @@ namespace project
             }
             SwitchCon();
             return User.Id > 0;
+        }
+        public static void createOrder()
+        {
+            SwitchCon();
+            var com = new MySqlCommand("insert into user(login,password,Name,number) value ('@l','@p','@Na','@n')", con);
+            com.Parameters.AddWithValue("@l", login);
+            com.Parameters.AddWithValue("@p", pass);
+            com.Parameters.AddWithValue("@Na", name);
+            com.Parameters.AddWithValue("@n", num);
+            com.ExecuteNonQuery();
+            SwitchCon();
         }
     }
 }
