@@ -106,7 +106,7 @@
             this.btnRegister.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRegister.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnRegister.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(152)))), ((int)(((byte)(219)))));
-            this.btnRegister.Location = new System.Drawing.Point(3, 55);
+            this.btnRegister.Location = new System.Drawing.Point(4, 57);
             this.btnRegister.Name = "btnRegister";
             this.btnRegister.Size = new System.Drawing.Size(286, 35);
             this.btnRegister.TabIndex = 1;
@@ -256,7 +256,7 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(305, 12);
+            this.btnClose.Location = new System.Drawing.Point(305, 15);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(26, 26);
             this.btnClose.TabIndex = 0;
@@ -269,11 +269,10 @@
             this.labelTitle.AutoSize = true;
             this.labelTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.labelTitle.ForeColor = System.Drawing.Color.White;
-            this.labelTitle.Location = new System.Drawing.Point(21, 12);
+            this.labelTitle.Location = new System.Drawing.Point(20, 9);
             this.labelTitle.Name = "labelTitle";
-            this.labelTitle.Size = new System.Drawing.Size(171, 32);
+            this.labelTitle.Size = new System.Drawing.Size(0, 32);
             this.labelTitle.TabIndex = 0;
-            this.labelTitle.Text = "Авторизация";
             // 
             // Form1
             // 

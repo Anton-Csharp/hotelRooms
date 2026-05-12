@@ -15,10 +15,11 @@ namespace project
         public Form2()
         {
             InitializeComponent();
-            if (label1.Text != "Admin")
+            if (User.Name != "Admin")
             {
-                tabControl1.Controls.Remove(tabPage2);
+                tabControl1.TabPages.Remove(tabPage2);
             }
+               
         }
     }
 }

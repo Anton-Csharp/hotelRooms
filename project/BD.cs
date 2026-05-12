@@ -35,7 +35,7 @@ namespace project
         public static string RegisterUser(string login, string pass,string name,string num)
         {
             SwitchCon();
-            var com = new MySqlCommand("Select id from users where login = @l", con);
+            var com = new MySqlCommand("Select id from user where login = @l", con);
             com.Parameters.AddWithValue("@l", login);
             var data = com.ExecuteScalar();
             SwitchCon();
@@ -44,10 +44,10 @@ namespace project
                 return "Такой логин уже существует";
             }
             SwitchCon();
-            com = new MySqlCommand("insert into users(login,password,Name,number) value ('@l','@p','@N','n')", con);
+            com = new MySqlCommand("insert into user(login,password,Name,number) value ('@l','@p','@Na','@n')", con);
             com.Parameters.AddWithValue("@l", login);
             com.Parameters.AddWithValue("@p", pass);
-            com.Parameters.AddWithValue("@N", name);
+            com.Parameters.AddWithValue("@Na", name);
             com.Parameters.AddWithValue("@n", num);
             com.ExecuteNonQuery();
             SwitchCon();
@@ -56,7 +56,7 @@ namespace project
         public static bool AuthUser(string login, string pass)
         {
             SwitchCon();
-            var com = new MySqlCommand("Select id,login from users where login= '@l' and password = '@p'", con);
+            var com = new MySqlCommand("Select id,login from user where login= '@l' and password = '@p'", con);
             com.Parameters.AddWithValue("@l", login);
             com.Parameters.AddWithValue("@p", pass);
             var reader = com.ExecuteReader();

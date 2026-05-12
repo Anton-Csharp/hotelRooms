@@ -29,8 +29,9 @@ namespace project
             child.TopLevel = false;
             child.FormBorderStyle = FormBorderStyle.None;
             child.Dock = DockStyle.Fill;
-            this.Controls.Add(child);
-            this.Tag = child;
+            panelContent.Controls.Clear();
+            panelContent.Controls.Add(child);
+            panelContent.Tag = child;
             child.BringToFront();
             child.Show();
         }
@@ -39,6 +40,8 @@ namespace project
             if (BD.AuthUser(txtLogin.Text, txtPassword.Text))
             {
                 OpenForm(new Form2());
+                User.Name = txtLogin.Text;
+                labelTitle.Text = txtLogin.Text;
             }
             else
             {
@@ -52,6 +55,9 @@ namespace project
             if (BD.RegisterUser(txtLogin.Text, txtPassword.Text, txtName.Text, txtPhone.Text) == "OK")
             {
                 OpenForm(new Form2());
+                User.Name = txtLogin.Text;
+                labelTitle.Text = txtLogin.Text;
+
             }
         }
 
