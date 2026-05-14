@@ -145,6 +145,7 @@
             this.panelFields.Name = "panelFields";
             this.panelFields.Size = new System.Drawing.Size(291, 286);
             this.panelFields.TabIndex = 0;
+            this.panelFields.Paint += new System.Windows.Forms.PaintEventHandler(this.panelFields_Paint);
             // 
             // txtPhone
             // 

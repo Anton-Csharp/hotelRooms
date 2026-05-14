@@ -65,5 +65,10 @@ namespace project
         {
             Application.Exit();
         }
+
+        private void panelFields_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
