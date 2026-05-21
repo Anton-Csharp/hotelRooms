@@ -39,9 +39,11 @@ namespace project
         {
             if (BD.AuthUser(txtLogin.Text, txtPassword.Text))
             {
-                OpenForm(new Form2());
+             
                 User.Name = txtLogin.Text;
-                labelTitle.Text = txtLogin.Text;
+                labelTitle.Text = txtLogin.Text; 
+                OpenForm(new Form2());
+
             }
             else
             {

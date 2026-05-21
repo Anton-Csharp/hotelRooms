@@ -10,5 +10,6 @@ namespace project
     {
         public static string Name { get; set; }
         public static int Id { get; set; } = 0;
+        public static bool apr { get; set; }
     }
 }

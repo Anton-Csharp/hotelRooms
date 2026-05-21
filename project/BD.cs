@@ -46,7 +46,7 @@ namespace project
                 return "Такой логин уже существует";
             }
             SwitchCon();
-            com = new MySqlCommand("insert into user(login,password,Name,number) value ('@l','@p','@Na','@n')", con);
+            com = new MySqlCommand("insert into user(login,password,Name,number) value (@l,@p,@Na,@n)", con);
             com.Parameters.AddWithValue("@l", login);
             com.Parameters.AddWithValue("@p", pass);
             com.Parameters.AddWithValue("@Na", name);
@@ -58,7 +58,7 @@ namespace project
         public static bool AuthUser(string login, string pass)
         {
             SwitchCon();
-            var com = new MySqlCommand("Select id,login from user where login= '@l' and password = '@p'", con);
+            var com = new MySqlCommand("Select id,login from user where login= @l and password = @p", con);
             com.Parameters.AddWithValue("@l", login);
             com.Parameters.AddWithValue("@p", pass);
             var reader = com.ExecuteReader();
@@ -70,16 +70,45 @@ namespace project
             SwitchCon();
             return User.Id > 0;
         }
-        public static void createOrder()
+        public static void createOrder(int num,int count,string classroom,string date,int id)
         {
             SwitchCon();
-            var com = new MySqlCommand("insert into user(login,password,Name,number) value ('@l','@p','@Na','@n')", con);
-            com.Parameters.AddWithValue("@l", login);
-            com.Parameters.AddWithValue("@p", pass);
-            com.Parameters.AddWithValue("@Na", name);
+            var com = new MySqlCommand("insert into room(number,countroom,classroom,date,userid) value (@n,@c,@cl,@d,@us)", con);
             com.Parameters.AddWithValue("@n", num);
+            com.Parameters.AddWithValue("@c", count);
+            com.Parameters.AddWithValue("@cl", classroom);
+            com.Parameters.AddWithValue("@d", date);
+            com.Parameters.AddWithValue("@us", id);
             com.ExecuteNonQuery();
             SwitchCon();
+        }
+        public static void AprovOrder()
+        {
+            SwitchCon();
+            var com = new MySqlCommand("UPDATE users SET isApr= true WHERE userid = @id", con);
+            com.Parameters.AddWithValue("@id", User.Id);
+        }
+        public static void deleteOrder()
+        {
+            SwitchCon();
+            var com = new MySqlCommand("delete from room where userid = @id;", con);
+            com.Parameters.AddWithValue("@id", User.Id);
+            com.ExecuteNonQuery();
+            SwitchCon();
+
+        }
+        public static bool updOrder()
+        {
+            SwitchCon();
+            var com = new MySqlCommand("select isapr from room where userid = @id", con);
+            com.Parameters.AddWithValue("@id", User.Id);
+            var reader = com.ExecuteReader();
+            while (reader.Read())
+            {
+                User.apr = reader.GetBoolean("isApr");
+            }
+            SwitchCon();
+            return true;
         }
     }
 }
